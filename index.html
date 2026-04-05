@@ -1,0 +1,524 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #151820;
+  --navy-mid: #1c2130;
+  --navy-card: #1e2435;
+  --navy-raised: #232840;
+  --navy-border: #2e3450;
+  --gold: #c8a040;
+  --gold-light: #e8c060;
+  --text-primary: #e8eaf2;
+  --text-secondary: #8090b0;
+  --text-muted: #505878;
+  --green: #3a8a4a;
+  --green-light: #4aaa5a;
+  --red: #c04040;
+  --red-bg: #2a1520;
+  --red-border: #5a2020;
+  --orange: #b06030;
+  --orange-bg: #2a1a10;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+body { background: var(--navy); color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 14px; }
+
+.phone { width: 390px; margin: 0 auto; background: var(--navy); border-radius: 16px; overflow: hidden; border: 1px solid var(--navy-border); min-height: 680px; display: flex; flex-direction: column; }
+
+.topbar { display: flex; align-items: center; gap: 8px; padding: 0 14px; height: 44px; background: var(--navy-mid); border-bottom: 1px solid var(--navy-border); flex-shrink: 0; }
+.logo { font-family: 'Instrument Serif', serif; font-size: 20px; color: var(--gold); letter-spacing: 3px; }
+.prod-name { font-size: 12px; color: var(--text-secondary); }
+.owner-badge { font-size: 10px; background: var(--gold); color: #111; border-radius: 3px; padding: 1px 7px; font-weight: 700; letter-spacing: 0.05em; margin-left: 2px; }
+.topbar-spacer { flex: 1; }
+.signout { font-size: 11px; color: var(--text-muted); background: none; border: none; cursor: pointer; }
+
+.role-switcher { display: flex; gap: 6px; padding: 8px 14px; background: var(--navy-mid); border-bottom: 1px solid var(--navy-border); overflow-x: auto; flex-shrink: 0; }
+.role-switcher::-webkit-scrollbar { display: none; }
+.rpill { font-size: 11px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--navy-border); color: var(--text-secondary); background: transparent; cursor: pointer; white-space: nowrap; transition: all 0.15s; flex-shrink: 0; }
+.rpill:hover { border-color: var(--gold); color: var(--gold); }
+.rpill.active { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 600; }
+
+.sub-tabs { display: flex; background: var(--navy-mid); border-bottom: 1px solid var(--navy-border); flex-shrink: 0; overflow-x: auto; }
+.sub-tabs::-webkit-scrollbar { display: none; }
+.stab { font-size: 10px; padding: 10px 16px; color: var(--text-muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'DM Mono', monospace; transition: all 0.15s; }
+.stab:hover { color: var(--text-secondary); }
+.stab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.content { flex: 1; overflow-y: auto; }
+.content::-webkit-scrollbar { width: 3px; }
+.content::-webkit-scrollbar-thumb { background: var(--navy-border); }
+
+.section-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 14px 8px; }
+
+.live-banner { display: flex; align-items: center; gap: 10px; background: #0d1f12; border-bottom: 1px solid #1a3a22; padding: 10px 14px; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-light); animation: pulse 1.4s infinite; flex-shrink: 0; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+.live-lbl { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--green-light); letter-spacing: 0.12em; }
+.live-act { font-size: 12px; color: var(--text-secondary); }
+.live-pg { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); margin-left: auto; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; padding: 8px 14px 14px; }
+.stat-box { background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius-sm); padding: 10px 4px; text-align: center; }
+.stat-box .sl { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-muted); letter-spacing: 0.04em; margin-bottom: 4px; }
+.stat-box .sv { font-size: 20px; font-family: 'Instrument Serif', serif; }
+
+.badge { display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px; padding: 2px 7px; border-radius: 3px; letter-spacing: 0.04em; }
+.b-skip { background:#3d1515;color:#e07070; }
+.b-para { background:#15253d;color:#7090d0; }
+.b-called { background:#2a1e08;color:var(--gold); }
+.b-add { background:#152518;color:#60c070; }
+.b-miss { background:#251525;color:#c070c0; }
+.b-pickup { background:#2a1e08;color:var(--gold); }
+.b-place { background:#15253d;color:#7090d0; }
+.b-handoff { background:#251525;color:#c070c0; }
+
+.prop-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--navy-border); }
+.prop-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.prop-name { font-size: 13px; color: var(--text-primary); flex: 1; }
+.prop-pg { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gold); margin-left: auto; min-width: 28px; text-align: right; }
+
+.session-block { margin: 0 14px 8px; background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius-md); overflow: hidden; }
+.session-hdr { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; cursor: pointer; }
+.session-date { font-size: 13px; color: var(--text-primary); }
+.session-ct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); }
+.session-notes { display: none; }
+.session-notes.open { display: block; border-top: 1px solid var(--navy-border); }
+.note-pill { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--navy-border); }
+.note-pill:last-child { border-bottom: none; }
+.note-pg { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); min-width: 26px; }
+.note-txt { font-size: 12px; color: var(--text-secondary); flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ---- CHART SECTION ---- */
+.chart-section { margin: 0 14px 16px; background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius-md); padding: 14px; }
+.chart-title { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+.chart-wrap { position: relative; }
+.bar-chart { display: flex; align-items: flex-end; gap: 5px; height: 90px; }
+.bc-col { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; }
+.bc-bar { width: 100%; border-radius: 2px 2px 0 0; transition: opacity 0.2s; min-height: 3px; }
+.bc-lbl { font-family: 'DM Mono', monospace; font-size: 8px; color: var(--text-muted); margin-top: 5px; text-align: center; }
+.bc-val { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-secondary); margin-bottom: 3px; }
+
+.y-axis { position: absolute; left: 0; top: 0; bottom: 20px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.y-tick { font-family: 'DM Mono', monospace; font-size: 8px; color: var(--text-muted); }
+
+.grid-lines { position: absolute; left: 0; right: 0; top: 0; bottom: 20px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.grid-line { width: 100%; height: 1px; background: var(--navy-border); opacity: 0.5; }
+
+.cue-card { margin: 0 14px 8px; background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius-md); padding: 12px 14px; }
+.cue-card.gold-accent { border-left: 3px solid var(--gold); }
+.cue-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.cue-title { font-size: 13px; color: var(--text-primary); font-weight: 500; }
+.cue-meta { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); }
+
+.actor-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--navy-border); cursor: pointer; }
+.actor-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.actor-name { font-size: 13px; color: var(--text-primary); flex: 1; }
+.chip { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); }
+.actor-trend { display: flex; align-items: flex-end; gap: 2px; height: 18px; margin-left: 6px; }
+.tbar { width: 5px; border-radius: 1px 1px 0 0; }
+
+.run-row { display: flex; align-items: center; padding: 11px 14px; border-bottom: 1px solid var(--navy-border); gap: 6px; }
+.run-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); width: 68px; }
+.run-total { font-size: 13px; color: var(--text-primary); width: 30px; }
+.run-flag { font-size: 11px; color: var(--red); }
+.run-dur { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); margin-left: auto; }
+
+.heatmap { display: grid; grid-template-columns: repeat(12,1fr); gap: 3px; padding: 8px 14px 14px; }
+.hcell { aspect-ratio: 1; border-radius: 2px; cursor: pointer; }
+
+.cast-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--navy-border); }
+
+.qc-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--navy-border); }
+.qc-item.border-red { border-left: 3px solid var(--red); }
+.qc-item.border-orange { border-left: 3px solid var(--orange); }
+.qc-item.border-green { border-left: 3px solid var(--green); }
+.qc-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--navy-raised); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text-secondary); font-weight: 600; flex-shrink: 0; }
+.qc-info { flex: 1; min-width: 0; }
+.qc-name { font-size: 13px; color: var(--text-primary); margin-bottom: 2px; }
+.qc-detail { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timer { font-family: 'DM Mono', monospace; font-size: 12px; padding: 3px 8px; border-radius: 3px; }
+.t-urgent { background:var(--red-bg);color:#e06060; }
+.t-soon { background:var(--orange-bg);color:#d08040; }
+.t-ok { background:#152518;color:#60c070; }
+
+.costume-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; padding: 8px 14px 14px; }
+.cos-card { background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius-md); padding: 10px 12px; }
+.cos-char { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 3px; text-transform: uppercase; }
+.cos-name { font-size: 12px; color: var(--text-primary); margin-bottom: 6px; }
+.cos-status { display: flex; align-items: center; gap: 5px; font-family: 'DM Mono', monospace; font-size: 9px; }
+.sdot { width: 6px; height: 6px; border-radius: 50%; }
+.s-on { color: var(--green-light); } .s-on .sdot { background: var(--green-light); }
+.s-off { color: var(--text-muted); } .s-off .sdot { background: var(--text-muted); }
+.s-warn { color: #d08040; } .s-warn .sdot { background: #d08040; }
+
+.manage-row { display: flex; align-items: center; padding: 11px 14px; border-bottom: 1px solid var(--navy-border); gap: 10px; }
+.manage-info { flex: 1; min-width: 0; }
+.manage-name { font-size: 13px; color: var(--text-primary); }
+.manage-meta { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-muted); margin-top: 2px; }
+.action-btn { font-size: 11px; padding: 4px 10px; border-radius: 3px; border: 1px solid var(--navy-border); color: var(--text-secondary); background: none; cursor: pointer; }
+.action-btn.danger { border-color: var(--red-border); color: #e06060; }
+.add-btn { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 14px 4px; padding: 10px; background: var(--gold); color: #111; border: none; border-radius: var(--radius-md); font-size: 13px; font-weight: 700; cursor: pointer; }
+
+.filter-chips { display: flex; gap: 6px; padding: 8px 14px; overflow-x: auto; }
+.filter-chips::-webkit-scrollbar { display: none; }
+.fchip { font-size: 11px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--navy-border); color: var(--text-secondary); background: none; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+.fchip.active { border-color: var(--gold); color: var(--gold); background: #2a1e08; }
+
+.sum-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; padding: 4px 14px 12px; }
+.sum-card { background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius-sm); padding: 8px 6px; text-align: center; }
+.sum-lbl { font-family: 'DM Mono', monospace; font-size: 8px; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 4px; text-transform: uppercase; }
+.sum-val { font-family: 'Instrument Serif', serif; font-size: 20px; color: var(--text-primary); }
+</style>
+
+<div style="padding:8px;background:transparent;">
+<div class="phone" id="phone">
+  <div class="topbar">
+    <span class="logo">CUE</span>
+    <span class="prod-name">Into the Woods</span>
+    <span class="owner-badge" id="topbar-badge">ACTOR</span>
+    <span class="topbar-spacer"></span>
+    <button class="signout">Sign Out</button>
+  </div>
+  <div class="role-switcher">
+    <button class="rpill active" onclick="setRole('actor',this)">Actor</button>
+    <button class="rpill" onclick="setRole('director',this)">Director</button>
+    <button class="rpill" onclick="setRole('costumer',this)">Costume Designer</button>
+  </div>
+  <div class="sub-tabs" id="sub-tabs"></div>
+  <div class="content" id="content"></div>
+</div>
+</div>
+
+<script>
+let role = 'actor', tab = 0;
+const ROLES = {
+  actor:    { badge:'ACTOR',    tabs:['Live','My Notes','Stats'] },
+  director: { badge:'DIRECTOR', tabs:['By Actor','By Run','Heatmap','Cast'] },
+  costumer: { badge:'COSTUME DESIGNER', tabs:['Quick Changes','All Costumes','Manage'] }
+};
+
+function setRole(r, btn) {
+  role = r; tab = 0;
+  document.querySelectorAll('.rpill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('topbar-badge').textContent = ROLES[r].badge;
+  render();
+}
+function setTab(i, btn) {
+  tab = i;
+  document.querySelectorAll('.stab').forEach(s => s.classList.remove('active'));
+  btn.classList.add('active');
+  renderContent();
+}
+function render() {
+  const t = ROLES[role].tabs;
+  document.getElementById('sub-tabs').innerHTML = t.map((n,i) =>
+    `<button class="stab${i===tab?' active':''}" onclick="setTab(${i},this)">${n}</button>`
+  ).join('');
+  renderContent();
+}
+
+function barChart(data, opts) {
+  const max = Math.max(...data.map(d => d.v));
+  const gridVals = [0, Math.round(max*0.5), max];
+  return `
+  <div class="chart-section">
+    <div class="chart-title">${opts.title}</div>
+    ${opts.hint ? `<div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text-muted);margin-bottom:10px;">${opts.hint}</div>` : ''}
+    <div style="position:relative;padding-left:${opts.yAxis?24:0}px;">
+      ${opts.yAxis ? `
+      <div style="position:absolute;left:0;top:0;bottom:20px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;">
+        ${gridVals.slice().reverse().map(v=>`<span style="font-family:'DM Mono',monospace;font-size:8px;color:var(--text-muted);line-height:1">${v}</span>`).join('')}
+      </div>
+      <div style="position:absolute;left:24px;right:0;top:0;bottom:20px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;">
+        ${gridVals.map(()=>`<div style="width:100%;height:1px;background:var(--navy-border);opacity:0.6"></div>`).join('')}
+      </div>` : ''}
+      <div class="bar-chart">
+        ${data.map(d => {
+          const pct = max > 0 ? (d.v / max) * 100 : 0;
+          return `<div class="bc-col">
+            ${opts.showVal ? `<div class="bc-val">${d.v}</div>` : ''}
+            <div class="bc-bar" style="height:${Math.max(pct,3)}%;background:${d.color || opts.color || 'var(--gold)'};opacity:${d.hi?1:0.75}"></div>
+            <div class="bc-lbl">${d.l}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderContent() {
+  const el = document.getElementById('content');
+  if (role === 'actor') renderActor(el);
+  else if (role === 'director') renderDirector(el);
+  else renderCostumer(el);
+}
+
+function renderActor(el) {
+  if (tab === 0) {
+    el.innerHTML = `
+<div class="live-banner">
+  <div class="live-dot"></div>
+  <span class="live-lbl">LIVE</span>
+  <span class="live-act" style="margin-left:6px;">Act II · Scene 3</span>
+  <span class="live-pg">p. 74</span>
+</div>
+<div class="section-label">Next prop cue</div>
+<div class="cue-card gold-accent">
+  <div class="cue-header">
+    <span class="cue-title">Magic Cloak</span>
+    <span class="badge b-pickup">PICKUP</span>
+  </div>
+  <div class="cue-meta">p. 78 · Receive from Witch · SL prop table</div>
+</div>
+<div class="section-label">My props this show</div>
+<div class="prop-row"><div class="prop-dot" style="background:var(--gold)"></div><span class="prop-name">Magic Cloak</span><span class="badge b-pickup">PICKUP</span><span class="prop-pg">p.78</span></div>
+<div class="prop-row"><div class="prop-dot" style="background:var(--text-muted)"></div><span class="prop-name">Glass Slipper</span><span class="badge b-place">PLACE</span><span class="prop-pg">p.42</span></div>
+<div class="prop-row"><div class="prop-dot" style="background:#6090d0"></div><span class="prop-name">Bread Loaf</span><span class="badge b-handoff">HANDOFF</span><span class="prop-pg">p.91</span></div>
+<div class="prop-row" style="border:none"><div class="prop-dot" style="background:var(--text-muted)"></div><span class="prop-name">Gold Coin</span><span class="badge b-pickup">PICKUP</span><span class="prop-pg">p.103</span></div>`;
+  } else if (tab === 1) {
+    el.innerHTML = `
+<div class="section-label">Recent sessions</div>
+<div class="session-block">
+  <div class="session-hdr" onclick="toggleNotes(this)"><span class="session-date">Run 8 · Apr 3</span><span class="session-ct">4 notes ▾</span></div>
+  <div class="session-notes open">
+    <div class="note-pill"><span class="badge b-skip">SKIP</span><span class="note-pg">p.44</span><span class="note-txt">"And the cow as white as milk..."</span></div>
+    <div class="note-pill"><span class="badge b-para">PARA</span><span class="note-pg">p.67</span><span class="note-txt">"No more giants..." (paraphrased)</span></div>
+    <div class="note-pill"><span class="badge b-called">CALLED</span><span class="note-pg">p.78</span><span class="note-txt">"Mysterious and strange..."</span></div>
+    <div class="note-pill"><span class="badge b-miss">MISS</span><span class="note-pg">p.91</span><span class="note-txt">Missed entrance cue</span></div>
+  </div>
+</div>
+<div class="session-block">
+  <div class="session-hdr" onclick="toggleNotes(this)"><span class="session-date">Run 7 · Apr 1</span><span class="session-ct">2 notes ▸</span></div>
+  <div class="session-notes">
+    <div class="note-pill"><span class="badge b-para">PARA</span><span class="note-pg">p.33</span><span class="note-txt">"Into the woods..." opening</span></div>
+    <div class="note-pill"><span class="badge b-add">ADD</span><span class="note-pg">p.55</span><span class="note-txt">Added business with cloak</span></div>
+  </div>
+</div>
+<div class="session-block">
+  <div class="session-hdr" onclick="toggleNotes(this)"><span class="session-date">Run 6 · Mar 29</span><span class="session-ct">6 notes ▸</span></div>
+  <div class="session-notes"></div>
+</div>`;
+  } else {
+    const troubleData = [
+      {l:'p.44',v:8,color:'#e06060',hi:true},
+      {l:'p.67',v:6,color:'var(--gold)'},
+      {l:'p.78',v:9,color:'#e06060',hi:true},
+      {l:'p.91',v:4,color:'#4a6a9a'},
+      {l:'p.103',v:3,color:'#4a6a9a'},
+      {l:'p.112',v:6,color:'var(--gold)'},
+      {l:'p.124',v:2,color:'#4a6a9a'},
+      {l:'p.131',v:5,color:'#4a6a9a'},
+    ];
+    const progressData = [
+      {l:'Run 3',v:19,color:'#d08040'},
+      {l:'Run 4',v:17,color:'#d08040'},
+      {l:'Run 5',v:15,color:'var(--gold)'},
+      {l:'Run 6',v:16,color:'var(--gold)'},
+      {l:'Run 7',v:11,color:'var(--green-light)'},
+      {l:'Run 8',v:9,color:'var(--green-light)',hi:true},
+    ];
+    const typeData = [
+      {l:'Skip',v:12,color:'#e06060'},
+      {l:'Para',v:8,color:'#6090d0'},
+      {l:'Called',v:5,color:'var(--gold)'},
+      {l:'Added',v:3,color:'#60c070'},
+      {l:'Missed',v:2,color:'#c070c0'},
+    ];
+    el.innerHTML = `
+<div class="stat-grid">
+  <div class="stat-box"><div class="sl">SKIP</div><div class="sv" style="color:#e06060">12</div></div>
+  <div class="stat-box"><div class="sl">PARA</div><div class="sv" style="color:#6090d0">8</div></div>
+  <div class="stat-box"><div class="sl">CALLED</div><div class="sv" style="color:var(--gold)">5</div></div>
+  <div class="stat-box"><div class="sl">ADD</div><div class="sv" style="color:#60c070">3</div></div>
+  <div class="stat-box"><div class="sl">MISS</div><div class="sv" style="color:#c070c0">2</div></div>
+</div>
+${barChart(typeData, {title:'Note breakdown by type', yAxis:true, showVal:true})}
+${barChart(troubleData, {title:'Trouble spots by page', yAxis:true, showVal:true})}
+${barChart(progressData, {title:'Notes per run', hint:'TRENDING DOWN IS GOOD', yAxis:true, showVal:true})}`;
+  }
+}
+
+function toggleNotes(hdr) {
+  const notes = hdr.nextElementSibling;
+  const ct = hdr.querySelector('.session-ct');
+  const open = notes.classList.toggle('open');
+  ct.textContent = ct.textContent.replace(open?'▸':'▾', open?'▾':'▸');
+}
+
+function renderDirector(el) {
+  const actors = [
+    {name:'Cinderella',color:'#d080a0',total:18,skip:6,para:5,called:4,trend:[22,20,18,15,18]},
+    {name:'The Baker',color:'var(--gold)',total:12,skip:3,para:4,called:3,trend:[18,15,13,12,12]},
+    {name:'The Witch',color:'#9070c0',total:9,skip:2,para:3,called:2,trend:[14,11,9,10,9]},
+    {name:'Little Red',color:'#d07070',total:7,skip:1,para:3,called:2,trend:[10,9,8,7,7]},
+    {name:"Baker's Wife",color:'#6090d0',total:5,skip:1,para:2,called:1,trend:[9,7,6,5,5]},
+  ];
+  if (tab === 0) {
+    const actorBarData = actors.map(a => ({l:a.name.split(' ')[0], v:a.total, color:a.color, hi:a.total===Math.max(...actors.map(x=>x.total))}));
+    el.innerHTML = `
+<div class="filter-chips">
+  ${['All Runs','Run 8','Run 7','Run 6'].map((r,i)=>`<button class="fchip${i===0?' active':''}" onclick="chipActive(this)">${r}</button>`).join('')}
+</div>
+<div class="sum-cards">
+  <div class="sum-card"><div class="sum-lbl">NOTES</div><div class="sum-val">51</div></div>
+  <div class="sum-card"><div class="sum-lbl">SKIPS</div><div class="sum-val" style="color:#e06060">13</div></div>
+  <div class="sum-card"><div class="sum-lbl">PARAS</div><div class="sum-val" style="color:#6090d0">17</div></div>
+  <div class="sum-card"><div class="sum-lbl">CALLED</div><div class="sum-val" style="color:var(--gold)">12</div></div>
+</div>
+${barChart(actorBarData, {title:'Notes by actor', yAxis:true, showVal:true})}
+<div class="section-label" style="margin-top:4px;">Per-actor detail</div>
+${actors.map(a => {
+  const mx = Math.max(...a.trend);
+  return `<div class="actor-row">
+    <div class="actor-dot" style="background:${a.color}"></div>
+    <span class="actor-name">${a.name}</span>
+    <div style="display:flex;gap:5px;">
+      <span class="chip" style="color:#e06060">${a.skip}sk</span>
+      <span class="chip" style="color:#6090d0">${a.para}pa</span>
+      <span class="chip" style="color:var(--gold)">${a.called}ca</span>
+    </div>
+    <div class="actor-trend">
+      ${a.trend.map(v=>`<div class="tbar" style="height:${Math.round(v/mx*16)}px;background:${a.color};opacity:0.8"></div>`).join('')}
+    </div>
+    <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);min-width:20px;text-align:right;margin-left:6px;">${a.total}</span>
+  </div>`;
+}).join('')}`;
+  } else if (tab === 1) {
+    const runs = [
+      {d:'Apr 3',n:51,s:13,p:17,c:12,dur:'2h 04m',flag:true},
+      {d:'Apr 1',n:47,s:11,p:16,c:10,dur:'2h 09m',flag:false},
+      {d:'Mar 29',n:62,s:18,p:20,c:14,dur:'2h 18m',flag:false},
+      {d:'Mar 27',n:58,s:15,p:18,c:12,dur:'2h 14m',flag:false},
+      {d:'Mar 25',n:71,s:22,p:25,c:16,dur:'2h 31m',flag:false},
+    ];
+    const runBarData = runs.slice().reverse().map((r,i) => ({
+      l: 'R'+(i+4), v: r.n,
+      color: r.n <= 50 ? 'var(--green-light)' : r.n <= 58 ? 'var(--gold)' : '#d08040',
+      hi: r.n === Math.min(...runs.map(x=>x.n))
+    }));
+    el.innerHTML = `
+${barChart(runBarData, {title:'Total notes per run', yAxis:true, showVal:true})}
+<div class="section-label" style="margin-top:4px;">Run log</div>
+${runs.map(r=>`<div class="run-row">
+  <span class="run-date">${r.d}</span>
+  <span class="run-total">${r.n}</span><span class="run-flag">${r.flag?'↑':''}</span>
+  <div style="display:flex;gap:8px;flex:1;">
+    <span class="chip" style="color:#e06060;font-family:'DM Mono',monospace;font-size:10px;">${r.s}sk</span>
+    <span class="chip" style="color:#6090d0;font-family:'DM Mono',monospace;font-size:10px;">${r.p}pa</span>
+    <span class="chip" style="color:var(--gold);font-family:'DM Mono',monospace;font-size:10px;">${r.c}ca</span>
+  </div>
+  <span class="run-dur">${r.dur}</span>
+</div>`).join('')}`;
+  } else if (tab === 2) {
+    const heat = Array.from({length:96},(_,i)=>{
+      const v = Math.sin(i*0.7)*0.3 + Math.cos(i*0.3)*0.3 + 0.5 + (Math.random()-0.5)*0.2;
+      return Math.max(0,Math.min(1,v));
+    });
+    const hc = v => v<.2?'#1a2215':v<.4?'#2a4025':v<.6?'#604010':v<.8?'#c8a040':'#c04040';
+    el.innerHTML = `
+<div class="section-label">Note density by page</div>
+<div class="heatmap">${heat.map((v,i)=>`<div class="hcell" title="p.${i+1}" style="background:${hc(v)}"></div>`).join('')}</div>
+<div style="display:flex;align-items:center;gap:8px;padding:0 14px 14px;">
+  <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text-muted)">LOW</span>
+  <div style="flex:1;height:5px;border-radius:3px;background:linear-gradient(to right,#1a2215,#2a4025,#604010,#c8a040,#c04040)"></div>
+  <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text-muted)">HIGH</span>
+</div>`;
+  } else {
+    el.innerHTML = `<div style="height:8px"></div>
+${[
+  {char:'Cinderella',actor:'Sarah Chen',color:'#d080a0'},
+  {char:'The Baker',actor:'Marcus Webb',color:'var(--gold)'},
+  {char:'The Witch',actor:'Diana Reyes',color:'#9070c0'},
+  {char:'Little Red',actor:'Zoe Park',color:'#d07070'},
+  {char:"Baker's Wife",actor:'Amara Osei',color:'#6090d0'},
+  {char:'Jack',actor:'Tom Nguyen',color:'#60c070'},
+  {char:'Rapunzel',actor:'Lily Marsh',color:'#c0a060'},
+].map(c=>`<div class="cast-row">
+  <div class="actor-dot" style="background:${c.color};width:12px;height:12px;"></div>
+  <div style="flex:1"><div style="font-size:13px;color:var(--text-primary)">${c.char}</div><div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-muted)">${c.actor}</div></div>
+</div>`).join('')}`;
+  }
+}
+
+function chipActive(btn) {
+  btn.parentNode.querySelectorAll('.fchip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function renderCostumer(el) {
+  if (tab === 0) {
+    el.innerHTML = `
+<div class="live-banner">
+  <div class="live-dot"></div>
+  <span class="live-lbl">LIVE</span>
+  <div style="display:flex;gap:12px;margin-left:8px;">
+    <span style="font-size:11px;color:var(--green-light)">3 on</span>
+    <span style="font-size:11px;color:#d08040">2 qc soon</span>
+    <span style="font-size:11px;color:var(--text-muted)">4 off</span>
+  </div>
+  <span class="live-pg">p. 74</span>
+</div>
+<div class="section-label">Upcoming quick changes</div>
+<div class="qc-item border-red">
+  <div class="qc-avatar">W</div>
+  <div class="qc-info"><div class="qc-name">Witch · Act II Transform</div><div class="qc-detail">Forest Rags → Glamour Gown · SR booth · p.76</div></div>
+  <span class="timer t-urgent">1:20</span>
+</div>
+<div class="qc-item border-orange">
+  <div class="qc-avatar">C</div>
+  <div class="qc-info"><div class="qc-name">Cinderella · Ball Exit</div><div class="qc-detail">Ball Gown → Ragged Dress · Wing L · p.80</div></div>
+  <span class="timer t-soon">3:45</span>
+</div>
+<div class="qc-item border-green">
+  <div class="qc-avatar">R</div>
+  <div class="qc-info"><div class="qc-name">Little Red · Grandmother</div><div class="qc-detail">Cape + Hood → Torn version · USR · p.88</div></div>
+  <span class="timer t-ok">6:00+</span>
+</div>
+<div class="section-label">Completed this run</div>
+<div class="qc-item" style="opacity:0.4">
+  <div class="qc-avatar" style="opacity:0.5">B</div>
+  <div class="qc-info"><div class="qc-name">Baker's Wife · Prologue exit</div><div class="qc-detail">Everyday Dress → Apron · p.12</div></div>
+  <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--green-light)">✓ done</span>
+</div>`;
+  } else if (tab === 1) {
+    el.innerHTML = `<div class="costume-grid">
+${[
+  {char:'CINDERELLA',name:'Ball Gown',s:'on'},
+  {char:'CINDERELLA',name:'Ragged Dress',s:'off'},
+  {char:'WITCH',name:'Forest Rags',s:'warn'},
+  {char:'WITCH',name:'Glamour Gown',s:'off'},
+  {char:'BAKER',name:'Baker Coat',s:'on'},
+  {char:"BAKER'S WIFE",name:'Everyday Dress',s:'off'},
+  {char:'LITTLE RED',name:'Red Cape',s:'on'},
+  {char:'JACK',name:'Peasant Shirt',s:'on'},
+  {char:'RAPUNZEL',name:'Tower Dress',s:'off'},
+].map(c=>`<div class="cos-card">
+  <div class="cos-char">${c.char}</div>
+  <div class="cos-name">${c.name}</div>
+  <div class="cos-status s-${c.s}"><div class="sdot"></div>${c.s==='warn'?'QC SOON':c.s.toUpperCase()}</div>
+</div>`).join('')}
+</div>`;
+  } else {
+    el.innerHTML = `
+<button class="add-btn">+ Add Costume</button>
+${[
+  {char:'Cinderella',name:'Ball Gown',scene:'Act I Ball',qc:false},
+  {char:'Cinderella',name:'Ragged Dress',scene:'Act I Opening',qc:false},
+  {char:'Witch',name:'Forest Rags',scene:'Act I',qc:true},
+  {char:'Witch',name:'Glamour Gown',scene:'Act II',qc:true},
+  {char:'Baker',name:'Baker Coat',scene:'Full show',qc:false},
+].map(c=>`<div class="manage-row">
+  <div class="manage-info">
+    <div class="manage-name">${c.name}${c.qc?' <span class="badge" style="font-size:8px;background:var(--orange-bg);color:#d08040">QC</span>':''}</div>
+    <div class="manage-meta">${c.char} · ${c.scene}</div>
+  </div>
+  <button class="action-btn">Edit</button>
+  <button class="action-btn danger">Del</button>
+</div>`).join('')}`;
+  }
+}
+
+render();
+</script>
